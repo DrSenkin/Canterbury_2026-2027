@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.JavaUtil;
 
-@Autonomous(name = "AutoLeft",group="Robot")
+//@Autonomous(name = "AutoLeft",group="Robot")
 public class AutoLeft extends LinearOpMode {
 
     final double FEED_TIME_SECONDS = 1; //The feeder servos run this long when a shot is requested.

@@ -15,7 +15,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
 import java.util.List;
 
-@TeleOp(name = "AprilTag_Husky_Test")
+//@TeleOp(name = "AprilTag_Husky_Test")
 public class AprilTag_Husky_Test extends LinearOpMode {
 
     private static final boolean USE_WEBCAM = true;

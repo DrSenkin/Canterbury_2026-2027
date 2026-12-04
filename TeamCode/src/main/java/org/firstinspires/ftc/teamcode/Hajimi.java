@@ -23,7 +23,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import java.util.List;
 
 
-@TeleOp(name = "Hajimi", group="Robot")
+//@TeleOp(name = "Hajimi", group="Robot")
 public class Hajimi extends LinearOpMode {
 
     private DcMotor frontRight = null;

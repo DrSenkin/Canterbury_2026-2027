@@ -24,7 +24,7 @@ import java.util.List;
 
 
 
-@TeleOp(name = "Main", group="Robot")
+//@TeleOp(name = "Main", group="Robot")
 public class Main extends LinearOpMode {
 
     private DcMotor frontRight = null;

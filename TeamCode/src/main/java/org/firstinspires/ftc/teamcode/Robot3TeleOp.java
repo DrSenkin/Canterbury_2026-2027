@@ -39,7 +39,8 @@ public class Robot3TeleOp extends LinearOpMode {
             loop.reset();
             boolean slow = gamepad1.left_trigger > 0.5;
             double scale = slow ? SLOW : 1.0;
-            robot.drive(-gamepad1.left_stick_y * scale, gamepad1.left_stick_x * scale, gamepad1.right_stick_x * scale);
+            // 反转平移摇杆 (left_stick_x)：加一个负号
+            robot.drive(-gamepad1.left_stick_y * scale, -gamepad1.left_stick_x * scale, gamepad1.right_stick_x * scale);
 
             if (gamepad1.y && !lastY) shooterOn = !shooterOn;
             if (gamepad1.x && !lastX) {

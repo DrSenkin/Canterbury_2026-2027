@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.CRServo;
 
-@Autonomous(name = "AutoRight",group="Robot")
+//@Autonomous(name = "AutoRight",group="Robot")
 public class AutoRight extends LinearOpMode {
 
     final double FEED_TIME_SECONDS = 1; //The feeder servos run this long when a shot is requested.
