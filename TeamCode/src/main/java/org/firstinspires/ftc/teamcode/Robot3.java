@@ -46,7 +46,7 @@ public class Robot3 {
     public static final double GATE_SHUT = 0.5 + 6.0 / SERVO_RANGE_DEG;   // tune: about 6 deg each way from the CAD pose, never past 8
     public static final double GATE_OPEN = 0.5 - 6.0 / SERVO_RANGE_DEG;
     public static final double TURRET_RATIO = 60.0 / 90.0;     // ring degrees per servo degree
-    public static final double TURRET_CENTER = 0.5;            // tune: servo position for straight ahead
+    public static final double TURRET_CENTER = 0.89;            // tune: servo position for straight ahead (如果是朝右，请调整这个值，比如 0.25 或 0.75)
     public static final double TURRET_LIMIT_DEG = 95;          // tune: the servos give +-100; keep the wires slack
     public static final double HOOD_POWER = 1.0;
 
@@ -148,8 +148,26 @@ public class Robot3 {
     }
 
     public void setTurretDeg(double deg) {
-        turretDeg = Range.clip(deg, -TURRET_LIMIT_DEG, TURRET_LIMIT_DEG);
-        double pos = Range.clip(TURRET_CENTER + turretDeg / TURRET_RATIO / SERVO_RANGE_DEG, 0, 1);
+        // 先根据硬件中心点计算出舵机能到达的最大和最小安全位置（避开 0.0 和 1.0 的极限）
+        // 预留 0.02 的安全区，防止磁编码器溢出
+        double minSafePos = 0.02;
+        double maxSafePos = 0.98;
+
+        // 根据安全位置，反推出炮塔能旋转的最大角度
+        double maxPositiveDeg = (maxSafePos - TURRET_CENTER) * SERVO_RANGE_DEG * TURRET_RATIO;
+        double maxNegativeDeg = (minSafePos - TURRET_CENTER) * SERVO_RANGE_DEG * TURRET_RATIO;
+
+        // 在预设的 TURRET_LIMIT_DEG 和 硬件安全极限 之间取最严格的限制
+        double actualMaxDeg = Math.min(TURRET_LIMIT_DEG, Math.max(0, maxPositiveDeg));
+        double actualMinDeg = Math.max(-TURRET_LIMIT_DEG, Math.min(0, maxNegativeDeg));
+
+        // 限制输入的角度，确保绝不会超过安全边界
+        turretDeg = Range.clip(deg, actualMinDeg, actualMaxDeg);
+        
+        double pos = TURRET_CENTER + turretDeg / TURRET_RATIO / SERVO_RANGE_DEG;
+        // 最终做一次兜底的修剪，确保位置在 0.02 到 0.98 之间
+        pos = Range.clip(pos, minSafePos, maxSafePos);
+        
         turretA.setPosition(pos);   // both pinions turn the same way to turn the ring
         turretB.setPosition(pos);
     }

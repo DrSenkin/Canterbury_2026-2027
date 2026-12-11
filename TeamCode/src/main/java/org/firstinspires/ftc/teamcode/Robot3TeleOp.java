@@ -18,7 +18,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 @TeleOp(name = "Robot 3 TeleOp", group = "Robot 3")
 public class Robot3TeleOp extends LinearOpMode {
 
-    static final double TURRET_DEG_PER_S = 60, TURRET_FINE_DEG_PER_S = 15;
+    static final double TURRET_DEG_PER_S = 90, TURRET_FINE_DEG_PER_S = 30;
     static final double SLOW = 0.4;
 
     @Override
@@ -66,8 +66,9 @@ public class Robot3TeleOp extends LinearOpMode {
 
             double turretRate = slow ? TURRET_FINE_DEG_PER_S : TURRET_DEG_PER_S;
             if (gamepad1.right_stick_button) robot.setTurretDeg(0);
-            else if (gamepad1.dpad_left) robot.setTurretDeg(robot.turretDeg() + turretRate * dt);
-            else if (gamepad1.dpad_right) robot.setTurretDeg(robot.turretDeg() - turretRate * dt);
+//            else if (gamepad1.dpad_left) robot.setTurretDeg(robot.turretDeg() + turretRate * dt);
+//            else if (gamepad1.dpad_right) robot.setTurretDeg(robot.turretDeg() - turretRate * dt);
+            else robot.setTurretDeg(robot.turretDeg()); // 明确：没有按键时维持当前角度
 
             robot.setHood(gamepad1.b ? 1 : gamepad1.a ? -1 : 0);
 
